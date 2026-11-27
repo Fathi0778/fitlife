@@ -1,9 +1,12 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
-import 'views/main_shell.dart';
+import 'routes/app_routes.dart';
+import 'viewmodels/auth_viewmodel.dart';
+import 'views/auth/auth_gate.dart';
 
 Future<void> main() async {
   // Needed before calling native code (Firebase) ahead of runApp.
@@ -14,14 +17,21 @@ Future<void> main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  // Keep a local copy of Firestore data on the phone, so records can be
-  // viewed, added, edited and deleted offline and synced when back online.
+  // Keep a local copy of Firestore data on the phone so records work offline
+  // and sync automatically when the connection returns.
   FirebaseFirestore.instance.settings = const Settings(
     persistenceEnabled: true,
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
 
-  runApp(const FitLifeApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthViewModel()),
+      ],
+      child: const FitLifeApp(),
+    ),
+  );
 }
 
 /// Root widget of the FitLife application.
@@ -34,7 +44,8 @@ class FitLifeApp extends StatelessWidget {
       title: 'FitLife',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
-      home: const MainShell(),
+      home: const AuthGate(),
+      routes: AppRoutes.routes,
     );
   }
 }

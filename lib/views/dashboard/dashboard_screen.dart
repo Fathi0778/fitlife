@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
+import '../../viewmodels/auth_viewmodel.dart';
 import '../../widgets/empty_state_widget.dart';
 
 /// Home tab. Health summaries are added in Phase 7.
@@ -11,6 +13,8 @@ class DashboardScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final today = DateFormat('EEEE, d MMMM').format(DateTime.now());
+    final firstName = context.watch<AuthViewModel>().firstName;
+    final greeting = firstName.isEmpty ? 'Hello 👋' : 'Hello, $firstName 👋';
 
     return Scaffold(
       body: SafeArea(
@@ -23,7 +27,7 @@ class DashboardScreen extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              'Hello there 👋',
+              greeting,
               style: textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w700,
                 color: AppColors.textMain,
