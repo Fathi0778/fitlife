@@ -1,7 +1,7 @@
-import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import '../models/goal_model.dart';
 import '../models/user_model.dart';
+import 'sync_service.dart';
 
 /// The only class that talks directly to Cloud Firestore.
 class FirestoreService {
@@ -10,25 +10,11 @@ class FirestoreService {
 
   final FirebaseFirestore _db;
 
-  // ---------- Sync errors ----------
-
-  static final StreamController<Object> _syncErrorController =
-      StreamController<Object>.broadcast();
-
-  /// Emits when a saved change is later rejected by the server
-  /// (for example by the security rules after reconnecting).
-  static Stream<Object> get syncErrors => _syncErrorController.stream;
-
   /// Firestore applies a write to the local cache immediately, so the UI
   /// updates even offline. The Future only completes when the SERVER
-  /// confirms, so we deliberately do not wait for it. That way the app never
-  /// hangs on a loading screen while offline.
-  void _commit(Future<void> write) {
-    write.then<void>(
-      (_) {},
-      onError: (Object error) => _syncErrorController.add(error),
-    );
-  }
+  /// confirms, so it is tracked by SyncService instead of awaited.
+  /// This way the app never hangs on a loading screen while offline.
+  void _commit(Future<void> write) => SyncService.instance.track(write);
 
   // ---------- Users ----------
 
@@ -82,7 +68,58 @@ class FirestoreService {
     }, SetOptions(merge: true)));
   }
 
-  
+  // ---------- Health records (generic CRUD) ----------
+
+  CollectionReference<Map<String, dynamic>> records(
+      String uid, String collection) {
+    return userDoc(uid).collection(collection);
+  }
+
+  /// Creates a new unique ID on the phone (works offline).
+  String newRecordId(String uid, String collection) {
+    return records(uid, collection).doc().id;
+  }
+
+  /// READ: live list of records, optionally limited to a date range.
+  /// includeMetadataChanges: true makes the stream emit again when a
+  /// pending (offline) write is confirmed, so "pending" badges clear.
+  Stream<List<DocumentSnapshot<Map<String, dynamic>>>> watchRecords(
+    String uid,
+    String collection, {
+    String? fromKey,
+    String? toKey,
+  }) {
+    Query<Map<String, dynamic>> query = records(uid, collection);
+    if (fromKey != null) {
+      query = query.where('dateKey', isGreaterThanOrEqualTo: fromKey);
+    }
+    if (toKey != null) {
+      query = query.where('dateKey', isLessThanOrEqualTo: toKey);
+    }
+    return query
+        .snapshots(includeMetadataChanges: true)
+        .map((snapshot) => snapshot.docs);
+  }
+
+  /// CREATE / UPDATE: set with merge creates the document if it does not
+  /// exist, or updates it if it does (same ID = no duplicates).
+  void saveRecord(
+    String uid,
+    String collection,
+    String id,
+    Map<String, dynamic> data,
+  ) {
+    _commit(records(uid, collection).doc(id).set({
+      ...data,
+      'updatedAt': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true)));
+  }
+
+  /// DELETE
+  void deleteRecord(String uid, String collection, String id) {
+    _commit(records(uid, collection).doc(id).delete());
+  }
+
   // ---------- Account deletion ----------
 
   /// Every sub-collection stored under users/{uid}.
