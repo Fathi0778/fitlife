@@ -69,14 +69,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     'Welcome back',
                     style: textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textMain,
+                      
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Log in to continue tracking your progress.',
                     style:
-                        textTheme.bodyMedium?.copyWith(color: AppColors.textMuted),
+                        textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 28),
                   CustomInputField(

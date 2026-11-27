@@ -32,6 +32,7 @@ class AuthViewModel extends ChangeNotifier {
 
   String get displayName => _user?.displayName?.trim() ?? '';
   String get email => _user?.email ?? '';
+  DateTime? get createdAt => _user?.metadata.creationTime;
 
   String get firstName {
     final name = displayName;
@@ -60,6 +61,10 @@ class AuthViewModel extends ChangeNotifier {
 
   Future<void> logout() async {
     await _run(_repository.logout);
+  }
+  
+  Future<bool> deleteAccount(String password) {
+    return _run(() => _repository.deleteAccount(password));
   }
 
   /// Shared logic: shows loading, blocks double-taps, stores errors.

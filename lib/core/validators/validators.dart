@@ -44,4 +44,42 @@ class Validators {
     if (value != password) return 'Passwords do not match';
     return null;
   }
+
+  /// Whole numbers within a sensible range (rejects negatives and text).
+  static String? wholeNumber(
+    String? value, {
+    required String field,
+    required int min,
+    required int max,
+  }) {
+    final text = value?.trim() ?? '';
+    if (text.isEmpty) return 'Please enter $field';
+    final number = int.tryParse(text);
+    if (number == null) return 'Please enter a whole number';
+    if (number < min || number > max) {
+      return 'Enter a value between $min and $max';
+    }
+    return null;
+  }
+
+  /// Decimal numbers within a sensible range, e.g. 7.5 hours.
+  static String? decimalNumber(
+    String? value, {
+    required String field,
+    required double min,
+    required double max,
+  }) {
+    final text = (value?.trim() ?? '').replaceAll(',', '.');
+    if (text.isEmpty) return 'Please enter $field';
+    final number = double.tryParse(text);
+    if (number == null || number.isNaN) return 'Please enter a valid number';
+    if (number < min || number > max) {
+      return 'Enter a value between ${_short(min)} and ${_short(max)}';
+    }
+    return null;
+  }
+
+  static String _short(double value) {
+    return value % 1 == 0 ? value.toStringAsFixed(0) : value.toString();
+  }
 }

@@ -21,6 +21,10 @@ class AuthRepository {
 
   User? get currentUser => _authService.currentUser;
 
+  Stream<UserModel?> watchProfile(String uid) {
+    return _firestoreService.watchUserProfile(uid);
+  }
+
   /// Creates the login account, saves the name, then creates the
   /// user's profile document in Firestore.
   Future<void> register({
@@ -50,6 +54,32 @@ class AuthRepository {
   }
 
   Future<void> logout() => _guard(_authService.logout);
+
+  /// Saves the new name in Firestore (works offline). When online, it also
+  /// updates the Firebase Auth display name; offline failures are ignored.
+  void updateName(String uid, String fullName) {
+    _firestoreService.updateUserName(uid, fullName);
+    _authService
+        .updateDisplayName(fullName)
+        .then<void>((_) {}, onError: (Object _) {});
+  }
+
+
+  
+  /// Confirms the password, deletes all Firestore data, then deletes the
+  /// Firebase Authentication account. The order matters: the security rules
+  /// only allow deleting data while the user is still logged in.
+  Future<void> deleteAccount(String password) {
+    return _guard(() async {
+      final user = _authService.currentUser;
+      if (user == null) {
+        throw const AppException('No user is currently logged in.');
+      }
+      await _authService.reauthenticate(password);
+      await _firestoreService.deleteAllUserData(user.uid);
+      await _authService.deleteCurrentUser();
+    });
+  }
 
   /// Runs a Firebase call and turns any error into an AppException.
   Future<void> _guard(Future<void> Function() action) async {

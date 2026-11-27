@@ -65,7 +65,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         'Reset your password',
                         style: textTheme.headlineSmall?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: AppColors.textMain,
+                          
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -73,7 +73,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                         "Enter your account email and we'll send you a link "
                         'to reset your password.',
                         style: textTheme.bodyMedium
-                            ?.copyWith(color: AppColors.textMuted),
+                            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                       const SizedBox(height: 28),
                       CustomInputField(
@@ -130,7 +130,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           'If an account exists for ${_emailController.text.trim()}, '
           'a password reset link has been sent. Please also check your spam folder.',
           textAlign: TextAlign.center,
-          style: textTheme.bodyMedium?.copyWith(color: AppColors.textMuted),
+          style: textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
         const SizedBox(height: 32),
         ElevatedButton(

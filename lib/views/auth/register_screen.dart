@@ -75,14 +75,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     'Create your account',
                     style: textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: AppColors.textMain,
+                      
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Start tracking your health and fitness goals.',
                     style:
-                        textTheme.bodyMedium?.copyWith(color: AppColors.textMuted),
+                        textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 28),
                   CustomInputField(

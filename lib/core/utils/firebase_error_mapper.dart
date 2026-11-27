@@ -25,6 +25,10 @@ class FirebaseErrorMapper {
         return 'Too many attempts. Please wait a moment and try again.';
       case 'operation-not-allowed':
         return 'Email and password sign-in is not enabled.';
+            case 'requires-recent-login':
+        return 'For security, please log out, log in again and try once more.';
+      case 'no-current-user':
+        return 'No user is currently logged in.';
       default:
         return 'Authentication failed. Please try again.';
     }
@@ -35,7 +39,7 @@ class FirebaseErrorMapper {
       case 'permission-denied':
         return 'You do not have permission to access this data.';
       case 'unavailable':
-        return 'The service is unavailable right now. Please try again later.';
+        return 'You need an internet connection to complete this action.';
       case 'not-found':
         return 'The requested record could not be found.';
       default:

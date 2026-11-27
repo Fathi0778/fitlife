@@ -33,5 +33,22 @@ class AuthService {
     return _auth.sendPasswordResetEmail(email: email);
   }
 
+  /// Confirms the user's password again. Firebase requires a recent
+  /// login before sensitive actions such as deleting the account.
+  Future<void> reauthenticate(String password) async {
+    final user = _auth.currentUser;
+    final email = user?.email;
+    if (user == null || email == null) {
+      throw FirebaseAuthException(code: 'no-current-user');
+    }
+    final credential =
+        EmailAuthProvider.credential(email: email, password: password);
+    await user.reauthenticateWithCredential(credential);
+  }
+
+  Future<void> deleteCurrentUser() async {
+    await _auth.currentUser?.delete();
+  }
+
   Future<void> logout() => _auth.signOut();
 }

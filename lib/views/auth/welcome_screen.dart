@@ -31,7 +31,7 @@ class WelcomeScreen extends StatelessWidget {
                         textAlign: TextAlign.center,
                         style: textTheme.displaySmall?.copyWith(
                           fontWeight: FontWeight.w800,
-                          color: AppColors.textMain,
+                          
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -49,7 +49,7 @@ class WelcomeScreen extends StatelessWidget {
                         'in one place, online or offline.',
                         textAlign: TextAlign.center,
                         style: textTheme.bodyLarge
-                            ?.copyWith(color: AppColors.textMuted),
+                            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                       const Spacer(),
                       const SizedBox(height: 32),
@@ -82,7 +82,7 @@ class WelcomeScreen extends StatelessWidget {
                         'provide medical advice.',
                         textAlign: TextAlign.center,
                         style: textTheme.bodySmall
-                            ?.copyWith(color: AppColors.textMuted),
+                            ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                     ],
                   ),

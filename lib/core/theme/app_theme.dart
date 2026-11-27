@@ -1,56 +1,80 @@
 import 'package:material_ui/material_ui.dart';
 import '../constants/app_colors.dart';
 
-/// Central Material 3 theme so every screen looks consistent.
+/// Central Material 3 themes (light and dark) so every screen looks consistent.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light {
+  static ThemeData get light => _build(
+        brightness: Brightness.light,
+        background: AppColors.background,
+        surface: AppColors.surface,
+        border: AppColors.border,
+        text: AppColors.textMain,
+      );
+
+  static ThemeData get dark => _build(
+        brightness: Brightness.dark,
+        background: AppColors.darkBackground,
+        surface: AppColors.darkSurface,
+        border: AppColors.darkBorder,
+        text: AppColors.darkText,
+      );
+
+  static ThemeData _build({
+    required Brightness brightness,
+    required Color background,
+    required Color surface,
+    required Color border,
+    required Color text,
+  }) {
     final colorScheme = ColorScheme.fromSeed(
       seedColor: AppColors.primary,
+      brightness: brightness,
       primary: AppColors.primary,
       secondary: AppColors.secondary,
-      surface: AppColors.surface,
+      surface: surface,
+      onSurface: text,
       error: AppColors.error,
-      brightness: Brightness.light,
     );
 
     final roundedBorder = OutlineInputBorder(
       borderRadius: BorderRadius.circular(14),
-      borderSide: const BorderSide(color: AppColors.border),
+      borderSide: BorderSide(color: border),
     );
 
     return ThemeData(
       useMaterial3: true,
+      brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.background,
+      scaffoldBackgroundColor: background,
 
-      appBarTheme: const AppBarThemeData(
-        backgroundColor: AppColors.background,
-        foregroundColor: AppColors.textMain,
+      appBarTheme: AppBarThemeData(
+        backgroundColor: background,
+        foregroundColor: text,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
-          color: AppColors.textMain,
+          color: text,
           fontSize: 22,
           fontWeight: FontWeight.w700,
         ),
       ),
 
       cardTheme: CardThemeData(
-        color: AppColors.surface,
+        color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: border),
         ),
       ),
 
       inputDecorationTheme: InputDecorationThemeData(
         filled: true,
-        fillColor: AppColors.surface,
+        fillColor: surface,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: roundedBorder,
@@ -80,11 +104,13 @@ class AppTheme {
       ),
 
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: AppColors.surface,
-        indicatorColor: AppColors.primary.withValues(alpha: 0.15),
+        backgroundColor: surface,
+        indicatorColor: AppColors.primary.withValues(alpha: 0.18),
         height: 70,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
       ),
+
+      dividerTheme: DividerThemeData(color: border),
 
       snackBarTheme: const SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
