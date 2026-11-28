@@ -5,8 +5,10 @@ import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
 import 'firebase_options.dart';
 import 'routes/app_routes.dart';
+import 'services/sync_service.dart';
 import 'viewmodels/auth_viewmodel.dart';
 import 'viewmodels/connectivity_viewmodel.dart';
+import 'viewmodels/sync_viewmodel.dart';
 import 'viewmodels/theme_viewmodel.dart';
 import 'views/auth/auth_gate.dart';
 import 'views/auth/user_scope.dart';
@@ -27,6 +29,10 @@ Future<void> main() async {
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
 
+  // Changes saved offline in an earlier session are still queued by
+  // Firestore. Count them as pending until the server confirms them.
+  SyncService.instance.track(FirebaseFirestore.instance.waitForPendingWrites());
+
   // Load the saved theme first so the app opens in the right colours.
   final themeViewModel = ThemeViewModel();
   await themeViewModel.load();
@@ -37,6 +43,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => AuthViewModel()),
         ChangeNotifierProvider.value(value: themeViewModel),
         ChangeNotifierProvider(create: (_) => ConnectivityViewModel()),
+        ChangeNotifierProvider(create: (_) => SyncViewModel()),
       ],
       child: const FitLifeApp(),
     ),

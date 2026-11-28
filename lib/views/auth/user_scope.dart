@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../../viewmodels/auth_viewmodel.dart';
+import '../../viewmodels/dashboard_viewmodel.dart';
 import '../../viewmodels/goal_viewmodel.dart';
 import '../../viewmodels/profile_viewmodel.dart';
 
@@ -23,6 +24,7 @@ class UserScope extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => ProfileViewModel(uid: uid)),
         ChangeNotifierProvider(create: (_) => GoalViewModel(uid: uid)),
+        ChangeNotifierProvider(create: (_) => DashboardViewModel(uid: uid)),
       ],
       child: child,
     );

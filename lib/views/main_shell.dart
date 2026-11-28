@@ -14,28 +14,31 @@ class MainShell extends StatefulWidget {
 }
 
 class _MainShellState extends State<MainShell> {
+  static const int _trackTab = 1;
+  static const int _profileTab = 4;
+
   int _currentIndex = 0;
 
-  static const List<Widget> _screens = [
-    DashboardScreen(),
-    TrackScreen(),
-    HistoryScreen(),
-    ProgressScreen(),
-    ProfileScreen(),
-  ];
+  void _openTab(int index) => setState(() => _currentIndex = index);
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: IndexedStack(
-        index: _currentIndex,
-        children: _screens,
+    final screens = <Widget>[
+      DashboardScreen(
+        onOpenTrack: () => _openTab(_trackTab),
+        onOpenProfile: () => _openTab(_profileTab),
       ),
+      const TrackScreen(),
+      const HistoryScreen(),
+      const ProgressScreen(),
+      const ProfileScreen(),
+    ];
+
+    return Scaffold(
+      body: IndexedStack(index: _currentIndex, children: screens),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
-        onDestinationSelected: (index) {
-          setState(() => _currentIndex = index);
-        },
+        onDestinationSelected: _openTab,
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
