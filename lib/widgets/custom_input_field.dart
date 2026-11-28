@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Reusable text field with a label, icon, validation and an optional
-/// show/hide toggle for passwords.
+/// Reusable text field with a label, icon, validation, an optional
+/// show/hide toggle for passwords, and optional multi-line notes.
 class CustomInputField extends StatefulWidget {
   final TextEditingController controller;
   final String label;
@@ -14,6 +14,8 @@ class CustomInputField extends StatefulWidget {
   final String? helperText;
   final ValueChanged<String>? onFieldSubmitted;
   final bool enabled;
+  final int maxLines;
+  final int? maxLength;
 
   const CustomInputField({
     super.key,
@@ -28,6 +30,8 @@ class CustomInputField extends StatefulWidget {
     this.helperText,
     this.onFieldSubmitted,
     this.enabled = true,
+    this.maxLines = 1,
+    this.maxLength,
   });
 
   @override
@@ -50,11 +54,14 @@ class _CustomInputFieldState extends State<CustomInputField> {
       obscureText: widget.isPassword && _obscureText,
       enableSuggestions: !widget.isPassword,
       autocorrect: !widget.isPassword,
+      maxLines: widget.isPassword ? 1 : widget.maxLines,
+      maxLength: widget.maxLength,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       decoration: InputDecoration(
         labelText: widget.label,
         helperText: widget.helperText,
         helperMaxLines: 2,
+        alignLabelWithHint: widget.maxLines > 1,
         prefixIcon: Icon(widget.icon),
         suffixIcon: widget.isPassword
             ? IconButton(

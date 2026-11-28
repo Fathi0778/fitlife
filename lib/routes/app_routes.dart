@@ -1,4 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+import '../viewmodels/activity_viewmodel.dart';
+import '../viewmodels/auth_viewmodel.dart';
+import '../views/activity/activity_screen.dart';
 import '../views/auth/forgot_password_screen.dart';
 import '../views/auth/login_screen.dart';
 import '../views/auth/register_screen.dart';
@@ -14,6 +18,11 @@ class AppRoutes {
   static const String forgotPassword = '/forgot-password';
   static const String goals = '/goals';
   static const String settings = '/settings';
+  static const String activity = '/activity';
+
+  /// The logged-in user's ID (tracker screens are only reachable when logged in).
+  static String _uid(BuildContext context) =>
+      context.read<AuthViewModel>().user!.uid;
 
   static Map<String, WidgetBuilder> get routes => {
         login: (_) => const LoginScreen(),
@@ -21,5 +30,11 @@ class AppRoutes {
         forgotPassword: (_) => const ForgotPasswordScreen(),
         goals: (_) => const GoalsScreen(),
         settings: (_) => const SettingsScreen(),
+        // Each tracker gets its own ViewModel, created when the screen opens
+        // and disposed when it closes.
+        activity: (context) => ChangeNotifierProvider(
+              create: (_) => ActivityViewModel(uid: _uid(context)),
+              child: const ActivityScreen(),
+            ),
       };
 }
