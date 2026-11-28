@@ -14,6 +14,14 @@ class Formatters {
     return value % 1 == 0 ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
   }
 
+  /// 45 → "45 min", 120 → "2 h", 135 → "2 h 15 min"
+  static String duration(int minutes) {
+    if (minutes < 60) return '$minutes min';
+    final hours = minutes ~/ 60;
+    final rest = minutes % 60;
+    return rest == 0 ? '$hours h' : '$hours h $rest min';
+  }
+
   /// 19:30 → "7:30 PM"
   static String time(DateTime value) => DateFormat.jm().format(value);
 

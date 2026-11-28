@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/health_record_summary.dart';
+import '../../models/workout_model.dart';
 import 'app_colors.dart';
 
 /// The icon and colour used for each record type, so they look the same
@@ -21,5 +22,15 @@ class RecordStyles {
         HealthRecordType.water => AppColors.water,
         HealthRecordType.sleep => AppColors.sleep,
         HealthRecordType.bmi => AppColors.secondary,
+      };
+
+  static IconData workoutIcon(WorkoutType type) => switch (type) {
+        WorkoutType.walking => Icons.directions_walk,
+        WorkoutType.running => Icons.directions_run,
+        WorkoutType.cycling => Icons.directions_bike,
+        WorkoutType.yoga => Icons.self_improvement,
+        WorkoutType.strength => Icons.fitness_center,
+        WorkoutType.cardio => Icons.monitor_heart_outlined,
+        WorkoutType.other => Icons.sports_gymnastics,
       };
 }
