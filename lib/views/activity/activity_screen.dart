@@ -46,6 +46,8 @@ class ActivityScreen extends StatelessWidget {
       ..showSnackBar(
         SnackBar(
           content: const Text('Activity deleted'),
+          persist: false,
+          duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: 'Undo',
             onPressed: () => viewModel.restore(record),

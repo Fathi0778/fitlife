@@ -44,7 +44,9 @@ class WorkoutScreen extends StatelessWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: const Text('Workout deleted'),
+           content: const Text('Workout deleted'),
+          persist: false,
+          duration: const Duration(seconds: 4),
           action: SnackBarAction(
             label: 'Undo',
             onPressed: () => viewModel.restore(workout),

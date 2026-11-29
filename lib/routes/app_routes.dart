@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../viewmodels/activity_viewmodel.dart';
 import '../viewmodels/auth_viewmodel.dart';
+import '../viewmodels/water_viewmodel.dart';
 import '../viewmodels/workout_viewmodel.dart';
 import '../views/activity/activity_screen.dart';
 import '../views/auth/forgot_password_screen.dart';
@@ -9,6 +10,7 @@ import '../views/auth/login_screen.dart';
 import '../views/auth/register_screen.dart';
 import '../views/goals/goals_screen.dart';
 import '../views/settings/settings_screen.dart';
+import '../views/water/water_screen.dart';
 import '../views/workout/workout_screen.dart';
 
 /// Named routes used for navigation between screens.
@@ -22,6 +24,7 @@ class AppRoutes {
   static const String settings = '/settings';
   static const String activity = '/activity';
   static const String workout = '/workout';
+  static const String water = '/water';
 
   /// The logged-in user's ID (tracker screens are only reachable when logged in).
   static String _uid(BuildContext context) =>
@@ -42,6 +45,10 @@ class AppRoutes {
         workout: (context) => ChangeNotifierProvider(
               create: (_) => WorkoutViewModel(uid: _uid(context)),
               child: const WorkoutScreen(),
+            ),
+        water: (context) => ChangeNotifierProvider(
+              create: (_) => WaterViewModel(uid: _uid(context)),
+              child: const WaterScreen(),
             ),
       };
 }

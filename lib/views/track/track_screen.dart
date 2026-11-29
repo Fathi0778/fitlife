@@ -12,7 +12,7 @@ class TrackScreen extends StatelessWidget {
     _TrackOption('Workout', 'Exercise sessions', Icons.fitness_center,
         AppColors.workout, AppRoutes.workout),
     _TrackOption('Water', 'Daily water intake', Icons.water_drop_outlined,
-        AppColors.water, null),
+        AppColors.water, AppRoutes.water),
     _TrackOption('Sleep', 'Bedtime and sleep quality', Icons.bedtime_outlined,
         AppColors.sleep, null),
     _TrackOption('BMI', 'Body mass index calculator',
