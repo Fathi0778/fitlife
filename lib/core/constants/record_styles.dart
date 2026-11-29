@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/health_record_summary.dart';
+import '../../models/sleep_model.dart';
 import '../../models/workout_model.dart';
 import 'app_colors.dart';
 
@@ -32,5 +33,13 @@ class RecordStyles {
         WorkoutType.strength => Icons.fitness_center,
         WorkoutType.cardio => Icons.monitor_heart_outlined,
         WorkoutType.other => Icons.sports_gymnastics,
+      };
+
+  /// Poor = red, Fair = orange, Good = blue, Excellent = green.
+  static Color sleepQualityColor(SleepQuality quality) => switch (quality) {
+        SleepQuality.poor => AppColors.error,
+        SleepQuality.fair => AppColors.calories,
+        SleepQuality.good => AppColors.water,
+        SleepQuality.excellent => AppColors.primary,
       };
 }
