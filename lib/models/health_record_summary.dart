@@ -16,7 +16,7 @@ enum HealthRecordType {
 }
 
 /// A short, display-ready summary of any record. Used by the dashboard's
-/// "Recent activity" list and, later, the History screen.
+/// "Recent activity" list and the History screen.
 class HealthRecordSummary {
   final HealthRecordType type;
   final String id;
@@ -24,11 +24,15 @@ class HealthRecordSummary {
   final String detail;
   final DateTime date;
 
-  /// False for daily records (activity, sleep) that have no clock time.
+  /// False for records where the clock time isn't meaningful.
   final bool hasTime;
 
   /// True while the change is saved on the phone but not yet on the server.
   final bool isPending;
+
+  /// The original model (ActivityModel, WorkoutModel, ...), used to
+  /// open the right edit screen and to undo a delete.
+  final Object? source;
 
   const HealthRecordSummary({
     required this.type,
@@ -38,5 +42,6 @@ class HealthRecordSummary {
     required this.date,
     this.hasTime = true,
     this.isPending = false,
+    this.source,
   });
 }

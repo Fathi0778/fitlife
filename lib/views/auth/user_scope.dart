@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/dashboard_viewmodel.dart';
 import '../../viewmodels/goal_viewmodel.dart';
+import '../../viewmodels/history_viewmodel.dart';
 import '../../viewmodels/profile_viewmodel.dart';
 
 /// Creates ViewModels that belong to the logged-in user.
@@ -25,6 +26,7 @@ class UserScope extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => ProfileViewModel(uid: uid)),
         ChangeNotifierProvider(create: (_) => GoalViewModel(uid: uid)),
         ChangeNotifierProvider(create: (_) => DashboardViewModel(uid: uid)),
+        ChangeNotifierProvider(create: (_) => HistoryViewModel(uid: uid)),
       ],
       child: child,
     );
