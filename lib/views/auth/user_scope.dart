@@ -4,6 +4,7 @@ import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/dashboard_viewmodel.dart';
 import '../../viewmodels/goal_viewmodel.dart';
 import '../../viewmodels/history_viewmodel.dart';
+import '../../viewmodels/insights_viewmodel.dart';
 import '../../viewmodels/profile_viewmodel.dart';
 import '../../viewmodels/progress_viewmodel.dart';
 
@@ -29,6 +30,7 @@ class UserScope extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => DashboardViewModel(uid: uid)),
         ChangeNotifierProvider(create: (_) => HistoryViewModel(uid: uid)),
         ChangeNotifierProvider(create: (_) => ProgressViewModel(uid: uid)),
+        ChangeNotifierProvider(create: (_) => InsightsViewModel(uid: uid)),
       ],
       child: child,
     );

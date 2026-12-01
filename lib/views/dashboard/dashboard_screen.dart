@@ -15,6 +15,8 @@ import '../../widgets/health_summary_card.dart';
 import '../../widgets/section_title.dart';
 import '../../widgets/sync_status_banner.dart';
 import '../../widgets/water_progress_widget.dart';
+import '../../models/insight.dart';
+import '../../viewmodels/insights_viewmodel.dart';
 
 /// Home tab: today's health summary.
 class DashboardScreen extends StatelessWidget {
@@ -137,7 +139,7 @@ class DashboardScreen extends StatelessWidget {
             const SizedBox(height: 16),
             _QuickAddCard(onOpenTrack: onOpenTrack),
             const SizedBox(height: 16),
-            _InsightCard(text: viewModel.insight),
+            const _InsightCard(),
             const SizedBox(height: 24),
             const SectionTitle('Recent activity'),
             _RecentCard(records: viewModel.recentRecords),
@@ -480,44 +482,63 @@ class _QuickAction extends StatelessWidget {
 }
 
 class _InsightCard extends StatelessWidget {
-  const _InsightCard({required this.text});
-
-  final String text;
+  const _InsightCard();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final viewModel = context.watch<InsightsViewModel>();
+    final Insight? insight = viewModel.isLoaded ? viewModel.topInsight : null;
+
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: AppColors.secondary.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => Navigator.pushNamed(context, AppRoutes.insights),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: AppColors.secondary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(Icons.lightbulb_outline,
+                    color: AppColors.secondary),
               ),
-              child: const Icon(Icons.lightbulb_outline,
-                  color: AppColors.secondary),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Smart insight',
-                    style: theme.textTheme.titleSmall
-                        ?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(text),
-                ],
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      insight?.title ?? 'Smart insight',
+                      style: theme.textTheme.titleSmall
+                          ?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      insight?.message ?? 'Loading your insights...',
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'See all insights',
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+              Icon(Icons.chevron_right,
+                  color: theme.colorScheme.onSurfaceVariant),
+            ],
+          ),
         ),
       ),
     );

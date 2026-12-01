@@ -12,6 +12,7 @@ import '../views/auth/login_screen.dart';
 import '../views/auth/register_screen.dart';
 import '../views/bmi/bmi_screen.dart';
 import '../views/goals/goals_screen.dart';
+import '../views/insights/insights_screen.dart';
 import '../views/settings/settings_screen.dart';
 import '../views/sleep/sleep_screen.dart';
 import '../views/water/water_screen.dart';
@@ -31,6 +32,7 @@ class AppRoutes {
   static const String water = '/water';
   static const String sleep = '/sleep';
   static const String bmi = '/bmi';
+  static const String insights = '/insights';
 
   /// The logged-in user's ID (tracker screens are only reachable when logged in).
   static String _uid(BuildContext context) =>
@@ -42,6 +44,8 @@ class AppRoutes {
         forgotPassword: (_) => const ForgotPasswordScreen(),
         goals: (_) => const GoalsScreen(),
         settings: (_) => const SettingsScreen(),
+        // Uses the InsightsViewModel provided by UserScope.
+        insights: (_) => const InsightsScreen(),
         // Each tracker gets its own ViewModel, created when the screen opens
         // and disposed when it closes.
         activity: (context) => ChangeNotifierProvider(
