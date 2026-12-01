@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/progress_data.dart';
+import '../../routes/app_routes.dart';
 import '../../viewmodels/progress_viewmodel.dart';
 import '../../widgets/bmi_trend_chart.dart';
 import '../../widgets/health_progress_ring.dart';
@@ -33,7 +34,17 @@ class ProgressScreen extends StatelessWidget {
     final workouts = viewModel.workouts;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Progress')),
+      appBar: AppBar(
+        title: const Text('Progress'),
+        actions: [
+          IconButton(
+            tooltip: 'Weekly report',
+            icon: const Icon(Icons.summarize_outlined),
+            onPressed: () =>
+                Navigator.pushNamed(context, AppRoutes.weeklyReport),
+          ),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [

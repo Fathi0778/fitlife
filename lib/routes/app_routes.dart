@@ -5,6 +5,7 @@ import '../viewmodels/auth_viewmodel.dart';
 import '../viewmodels/bmi_viewmodel.dart';
 import '../viewmodels/sleep_viewmodel.dart';
 import '../viewmodels/water_viewmodel.dart';
+import '../viewmodels/weekly_report_viewmodel.dart';
 import '../viewmodels/workout_viewmodel.dart';
 import '../views/activity/activity_screen.dart';
 import '../views/auth/forgot_password_screen.dart';
@@ -13,6 +14,7 @@ import '../views/auth/register_screen.dart';
 import '../views/bmi/bmi_screen.dart';
 import '../views/goals/goals_screen.dart';
 import '../views/insights/insights_screen.dart';
+import '../views/report/weekly_report_screen.dart';
 import '../views/settings/settings_screen.dart';
 import '../views/sleep/sleep_screen.dart';
 import '../views/water/water_screen.dart';
@@ -33,6 +35,7 @@ class AppRoutes {
   static const String sleep = '/sleep';
   static const String bmi = '/bmi';
   static const String insights = '/insights';
+  static const String weeklyReport = '/weekly-report';
 
   /// The logged-in user's ID (tracker screens are only reachable when logged in).
   static String _uid(BuildContext context) =>
@@ -46,6 +49,11 @@ class AppRoutes {
         settings: (_) => const SettingsScreen(),
         // Uses the InsightsViewModel provided by UserScope.
         insights: (_) => const InsightsScreen(),
+        // Loads its data from the FitLife API backend service.
+        weeklyReport: (_) => ChangeNotifierProvider(
+              create: (_) => WeeklyReportViewModel(),
+              child: const WeeklyReportScreen(),
+            ),
         // Each tracker gets its own ViewModel, created when the screen opens
         // and disposed when it closes.
         activity: (context) => ChangeNotifierProvider(
