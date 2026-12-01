@@ -16,7 +16,7 @@ class TrackScreen extends StatelessWidget {
     _TrackOption('Sleep', 'Bedtime and sleep quality', Icons.bedtime_outlined,
         AppColors.sleep, AppRoutes.sleep),
     _TrackOption('BMI', 'Body mass index calculator',
-        Icons.monitor_weight_outlined, AppColors.secondary, null),
+        Icons.monitor_weight_outlined, AppColors.secondary, AppRoutes.bmi),
   ];
 
   @override
@@ -48,19 +48,7 @@ class TrackScreen extends StatelessWidget {
               ),
               subtitle: Text(option.subtitle),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () {
-                final route = option.route;
-                if (route != null) {
-                  Navigator.pushNamed(context, route);
-                } else {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(
-                          '${option.title} tracker will be added in a later phase.'),
-                    ),
-                  );
-                }
-              },
+              onTap: () => Navigator.pushNamed(context, option.route),
             ),
           );
         },
@@ -75,7 +63,7 @@ class _TrackOption {
   final String subtitle;
   final IconData icon;
   final Color color;
-  final String? route;
+  final String route;
 
   const _TrackOption(this.title, this.subtitle, this.icon, this.color, this.route);
 }

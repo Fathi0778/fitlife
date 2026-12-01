@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../models/bmi_model.dart';
 import '../../models/health_record_summary.dart';
 import '../../models/sleep_model.dart';
 import '../../models/workout_model.dart';
@@ -41,5 +42,13 @@ class RecordStyles {
         SleepQuality.fair => AppColors.calories,
         SleepQuality.good => AppColors.water,
         SleepQuality.excellent => AppColors.primary,
+      };
+
+  /// Matches the colours on the BMI scale indicator.
+  static Color bmiCategoryColor(BmiCategory category) => switch (category) {
+        BmiCategory.underweight => AppColors.water,
+        BmiCategory.healthy => AppColors.primary,
+        BmiCategory.overweight => AppColors.calories,
+        BmiCategory.obese => AppColors.error,
       };
 }

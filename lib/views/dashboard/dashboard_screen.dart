@@ -5,6 +5,7 @@ import '../../core/constants/app_colors.dart';
 import '../../core/constants/record_styles.dart';
 import '../../core/utils/formatters.dart';
 import '../../models/health_record_summary.dart';
+import '../../routes/app_routes.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../viewmodels/dashboard_viewmodel.dart';
 import '../../viewmodels/profile_viewmodel.dart';
@@ -306,60 +307,65 @@ class _WaterCard extends StatelessWidget {
     final remaining = (targetMl - currentMl).clamp(0, targetMl);
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            WaterProgressWidget(currentMl: currentMl, targetMl: targetMl),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Water intake',
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '${Formatters.number(currentMl)} of '
-                    '${Formatters.number(targetMl)} ml',
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    reached
-                        ? '🎉 You reached your water goal today!'
-                        : '${Formatters.number(remaining)} ml to go',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      color: reached
-                          ? AppColors.primary
-                          : theme.colorScheme.onSurfaceVariant,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        // Tapping the card opens the full Water tracker.
+        onTap: () => Navigator.pushNamed(context, AppRoutes.water),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              WaterProgressWidget(currentMl: currentMl, targetMl: targetMl),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Water intake',
+                      style: theme.textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.w700),
                     ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => onAdd(250),
-                          child: const Text('+250 ml'),
-                        ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${Formatters.number(currentMl)} of '
+                      '${Formatters.number(targetMl)} ml',
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      reached
+                          ? '🎉 You reached your water goal today!'
+                          : '${Formatters.number(remaining)} ml to go',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: reached
+                            ? AppColors.primary
+                            : theme.colorScheme.onSurfaceVariant,
                       ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: OutlinedButton(
-                          onPressed: () => onAdd(500),
-                          child: const Text('+500 ml'),
+                    ),
+                    const SizedBox(height: 12),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => onAdd(250),
+                            child: const Text('+250 ml'),
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: OutlinedButton(
+                            onPressed: () => onAdd(500),
+                            child: const Text('+500 ml'),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -374,43 +380,54 @@ class _QuickAddCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    void open(String route) => Navigator.pushNamed(context, route);
+
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Quick add',
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w700),
+            Row(
+              children: [
+                Text(
+                  'Quick add',
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                const Spacer(),
+                TextButton(
+                  onPressed: onOpenTrack,
+                  child: const Text('All trackers'),
+                ),
+              ],
             ),
-            const SizedBox(height: 12),
+            const SizedBox(height: 4),
             Row(
               children: [
                 _QuickAction(
                   icon: Icons.directions_walk,
                   label: 'Activity',
                   color: AppColors.steps,
-                  onTap: onOpenTrack,
+                  onTap: () => open(AppRoutes.activity),
                 ),
                 _QuickAction(
                   icon: Icons.fitness_center,
                   label: 'Workout',
                   color: AppColors.workout,
-                  onTap: onOpenTrack,
+                  onTap: () => open(AppRoutes.workout),
                 ),
                 _QuickAction(
                   icon: Icons.bedtime_outlined,
                   label: 'Sleep',
                   color: AppColors.sleep,
-                  onTap: onOpenTrack,
+                  onTap: () => open(AppRoutes.sleep),
                 ),
                 _QuickAction(
                   icon: Icons.monitor_weight_outlined,
                   label: 'BMI',
                   color: AppColors.secondary,
-                  onTap: onOpenTrack,
+                  onTap: () => open(AppRoutes.bmi),
                 ),
               ],
             ),
