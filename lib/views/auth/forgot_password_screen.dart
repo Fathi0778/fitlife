@@ -5,6 +5,7 @@ import '../../core/validators/validators.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_input_field.dart';
+import '../../widgets/offline_notice.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -76,6 +77,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                       ),
                       const SizedBox(height: 28),
+                      const OfflineNotice(
+                        message: 'You are offline. Connect to the internet to receive a reset link.',
+                      ),
                       CustomInputField(
                         controller: _emailController,
                         label: 'Email address',

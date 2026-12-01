@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'core/theme/app_theme.dart';
@@ -16,6 +17,20 @@ import 'views/auth/user_scope.dart';
 Future<void> main() async {
   // Needed before calling native code (Firebase) ahead of runApp.
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Global error handling: unexpected errors are logged instead of
+  // crashing the app, and the release app never shows a red error screen.
+  FlutterError.onError = (details) {
+    FlutterError.presentError(details);
+    debugPrint('FitLife UI error: ${details.exceptionAsString()}');
+  };
+  WidgetsBinding.instance.platformDispatcher.onError = (error, stack) {
+    debugPrint('FitLife unexpected error: $error');
+    return true;
+  };
+  ErrorWidget.builder = (details) => kReleaseMode
+      ? const _FriendlyErrorWidget()
+      : ErrorWidget(details.exception);
 
   // Connect the app to the FitLife Firebase project.
   await Firebase.initializeApp(
@@ -70,6 +85,27 @@ class FitLifeApp extends StatelessWidget {
       // everywhere while a user is logged in.
       builder: (context, child) =>
           UserScope(child: child ?? const SizedBox.shrink()),
+    );
+  }
+}
+
+/// Shown in the release app instead of the red error screen if a part of a
+/// screen fails to build.
+class _FriendlyErrorWidget extends StatelessWidget {
+  const _FriendlyErrorWidget();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Center(
+      child: Padding(
+        padding: EdgeInsets.all(16),
+        child: Text(
+          'Something went wrong showing this part of the screen.',
+          textAlign: TextAlign.center,
+          textDirection: TextDirection.ltr,
+          style: TextStyle(color: Color(0xFF64748B), fontSize: 14),
+        ),
+      ),
     );
   }
 }

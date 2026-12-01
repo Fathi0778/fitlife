@@ -6,6 +6,7 @@ import '../../routes/app_routes.dart';
 import '../../viewmodels/auth_viewmodel.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_input_field.dart';
+import '../../widgets/offline_notice.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -85,6 +86,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         textTheme.bodyMedium?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                   ),
                   const SizedBox(height: 28),
+                  const OfflineNotice(
+                    message: 'You are offline. Creating an account needs an internet connection.',
+                  ),
                   CustomInputField(
                     controller: _nameController,
                     label: 'Full name',
