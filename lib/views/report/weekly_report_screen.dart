@@ -36,11 +36,21 @@ class WeeklyReportScreen extends StatelessWidget {
           children: [
             _WeekSelector(viewModel: viewModel),
             const SizedBox(height: 12),
-            const InfoBanner(
-              icon: Icons.cloud_outlined,
-              message: 'This report is calculated by the FitLife server from '
-                  'your saved records, so it needs an internet connection.',
-            ),
+            if (viewModel.isOfflineCopy && report != null)
+              InfoBanner(
+                icon: Icons.cloud_off_outlined,
+                color: AppColors.calories,
+                message: 'Offline – showing the report saved on '
+                    '${DateFormat('d MMM, h:mm a').format(viewModel.savedAt!)}. '
+                    'Pull down to refresh when you are back online.',
+              )
+            else
+              const InfoBanner(
+                icon: Icons.cloud_outlined,
+                message: 'This report is calculated by the FitLife server '
+                    'from your saved records. The last report you open is '
+                    'kept on this phone so you can view it offline.',
+              ),
             const SizedBox(height: 16),
             if (report == null && viewModel.isLoading)
               _LoadingState(isSlow: viewModel.isSlow)
@@ -50,7 +60,8 @@ class WeeklyReportScreen extends StatelessWidget {
                 onRetry: viewModel.load,
               )
             else if (report != null) ...[
-              if (viewModel.errorMessage != null) ...[
+              if (viewModel.errorMessage != null &&
+                  !viewModel.isOfflineCopy) ...[
                 Text(
                   viewModel.errorMessage!,
                   style: const TextStyle(color: AppColors.error),

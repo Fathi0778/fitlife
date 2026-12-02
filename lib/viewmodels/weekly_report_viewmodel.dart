@@ -6,17 +6,22 @@ import '../core/utils/date_keys.dart';
 import '../models/weekly_report.dart';
 import '../repositories/report_repository.dart';
 
-/// Loads the weekly report from the API and lets the user move between weeks.
+/// Loads the weekly report from the API (or the copy saved on the phone
+/// when offline) and lets the user move between weeks.
 class WeeklyReportViewModel extends ChangeNotifier {
-  WeeklyReportViewModel({ReportRepository? repository})
-      : _repository = repository ?? ReportRepository() {
+  WeeklyReportViewModel({required String uid, ReportRepository? repository})
+      : _uid = uid,
+        _repository = repository ?? ReportRepository() {
     load();
   }
 
+  final String _uid;
   final ReportRepository _repository;
 
   DateTime _weekStart = DateKeys.startOfWeek(DateKeys.today());
   WeeklyReport? _report;
+  DateTime? _savedAt;
+  String? _offlineReason;
   bool _isLoading = false;
   bool _isSlow = false;
   String? _errorMessage;
@@ -27,6 +32,12 @@ class WeeklyReportViewModel extends ChangeNotifier {
   DateTime get weekEnd =>
       DateTime(_weekStart.year, _weekStart.month, _weekStart.day + 6);
   WeeklyReport? get report => _report;
+
+  /// When the shown report was saved on the phone (offline mode), or null
+  /// when it came straight from the server.
+  DateTime? get savedAt => _savedAt;
+  String? get offlineReason => _offlineReason;
+  bool get isOfflineCopy => _savedAt != null;
   bool get isLoading => _isLoading;
 
   /// True when the server is taking a while (usually waking up from sleep).
@@ -52,8 +63,12 @@ class WeeklyReportViewModel extends ChangeNotifier {
     _notify();
 
     try {
-      final report = await _repository.weekly(week);
-      if (week == _weekStart) _report = report;
+      final result = await _repository.weekly(_uid, week);
+      if (week == _weekStart) {
+        _report = result.report;
+        _savedAt = result.savedAt;
+        _offlineReason = result.problem;
+      }
     } on AppException catch (e) {
       if (week == _weekStart) _errorMessage = e.message;
     } catch (_) {
@@ -81,6 +96,8 @@ class WeeklyReportViewModel extends ChangeNotifier {
     _weekStart =
         DateTime(_weekStart.year, _weekStart.month, _weekStart.day + days);
     _report = null;
+    _savedAt = null;
+    _offlineReason = null;
     load();
   }
 

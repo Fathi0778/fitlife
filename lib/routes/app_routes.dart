@@ -50,8 +50,8 @@ class AppRoutes {
         // Uses the InsightsViewModel provided by UserScope.
         insights: (_) => const InsightsScreen(),
         // Loads its data from the FitLife API backend service.
-        weeklyReport: (_) => ChangeNotifierProvider(
-              create: (_) => WeeklyReportViewModel(),
+        weeklyReport: (context) => ChangeNotifierProvider(
+              create: (_) => WeeklyReportViewModel(uid: _uid(context)),
               child: const WeeklyReportScreen(),
             ),
         // Each tracker gets its own ViewModel, created when the screen opens

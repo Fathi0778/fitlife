@@ -156,6 +156,11 @@ class HistoryScreen extends StatelessWidget {
           : ListView(
               padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
               children: [
+                _SearchField(
+                  initialQuery: viewModel.query,
+                  onChanged: viewModel.setQuery,
+                ),
+                const SizedBox(height: 12),
                 _CategoryBar(
                   selected: viewModel.category,
                   onSelected: viewModel.setCategory,
@@ -203,7 +208,7 @@ class HistoryScreen extends StatelessWidget {
                         ? 'No records found'
                         : 'No health records yet',
                     message: viewModel.hasActiveFilter
-                        ? 'Try a different category, date or filter.'
+                        ? 'Try a different search, category, date or filter.'
                         : 'Records you add in the Track tab will appear here.',
                   )
                 else
@@ -228,6 +233,57 @@ class HistoryScreen extends StatelessWidget {
                   ],
               ],
             ),
+    );
+  }
+}
+
+/// Text search across record names, details and notes.
+class _SearchField extends StatefulWidget {
+  const _SearchField({required this.initialQuery, required this.onChanged});
+
+  final String initialQuery;
+  final ValueChanged<String> onChanged;
+
+  @override
+  State<_SearchField> createState() => _SearchFieldState();
+}
+
+class _SearchFieldState extends State<_SearchField> {
+  late final TextEditingController _controller =
+      TextEditingController(text: widget.initialQuery);
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _clear() {
+    _controller.clear();
+    widget.onChanged('');
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      controller: _controller,
+      textInputAction: TextInputAction.search,
+      decoration: InputDecoration(
+        hintText: 'Search records, e.g. running, 500 ml, notes',
+        prefixIcon: const Icon(Icons.search),
+        suffixIcon: _controller.text.isEmpty
+            ? null
+            : IconButton(
+                tooltip: 'Clear search',
+                icon: const Icon(Icons.close),
+                onPressed: _clear,
+              ),
+      ),
+      onChanged: (value) {
+        widget.onChanged(value);
+        setState(() {}); // show or hide the clear button
+      },
     );
   }
 }

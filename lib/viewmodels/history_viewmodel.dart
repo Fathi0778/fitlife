@@ -58,6 +58,7 @@ class HistoryViewModel extends ChangeNotifier {
   DateFilter _filter = DateFilter.all;
   DateTimeRange? _customRange;
   DateTime? _searchDate;
+  String _query = '';
 
   bool get isLoaded =>
       _loadedTypes.length == HealthRecordType.values.length ||
@@ -67,8 +68,12 @@ class HistoryViewModel extends ChangeNotifier {
   DateFilter get filter => _filter;
   DateTimeRange? get customRange => _customRange;
   DateTime? get searchDate => _searchDate;
+  String get query => _query;
   bool get hasActiveFilter =>
-      _category != null || _filter != DateFilter.all || _searchDate != null;
+      _category != null ||
+      _filter != DateFilter.all ||
+      _searchDate != null ||
+      _query.isNotEmpty;
 
   void _markLoaded(HealthRecordType type) {
     _loadedTypes.add(type);
@@ -157,13 +162,15 @@ class HistoryViewModel extends ChangeNotifier {
   static String _trim(double value) =>
       value % 1 == 0 ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
 
-  /// Records after applying the category, date filter or date search.
+  /// Records after applying the text search, category, date filter or
+  /// date search.
   List<HealthRecordSummary> get records => applyFilters(
         allRecords,
         category: _category,
         filter: _filter,
         customRange: _customRange,
         searchDate: _searchDate,
+        query: _query,
       );
 
   /// Pure filtering logic, kept static so it can be unit tested.
@@ -173,13 +180,40 @@ class HistoryViewModel extends ChangeNotifier {
     DateFilter filter = DateFilter.all,
     DateTimeRange? customRange,
     DateTime? searchDate,
+    String query = '',
   }) {
     return records.where((record) {
       if (category != null && record.type != category) return false;
+      if (!matchesQuery(record, query)) return false;
       if (searchDate != null) return DateKeys.isSameDay(record.date, searchDate);
       return isWithinFilter(record.date, filter, customRange);
     }).toList();
   }
+
+  /// True when every word of [query] appears in the record's type, title,
+  /// details or notes (case-insensitive). Numbers match with or without
+  /// thousands separators, so "1500" finds "1,500 ml".
+  static bool matchesQuery(HealthRecordSummary record, String query) {
+    final words = query
+        .toLowerCase()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .toList();
+    if (words.isEmpty) return true;
+
+    final text = '${record.type.label} ${record.title} ${record.detail} '
+            '${_notesOf(record.source)}'
+        .toLowerCase();
+    final searchable = '$text ${text.replaceAll(',', '')}';
+    return words.every(searchable.contains);
+  }
+
+  static String _notesOf(Object? source) => switch (source) {
+        ActivityModel activity => activity.notes,
+        WorkoutModel workout => workout.notes,
+        SleepModel sleep => sleep.notes,
+        _ => '',
+      };
 
   /// Filtered records grouped by day, newest day first.
   List<(DateTime, List<HealthRecordSummary>)> get groupedRecords {
@@ -217,6 +251,13 @@ class HistoryViewModel extends ChangeNotifier {
 
   void setSearchDate(DateTime? date) {
     _searchDate = date;
+    notifyListeners();
+  }
+
+  void setQuery(String query) {
+    final trimmed = query.trim();
+    if (trimmed == _query) return;
+    _query = trimmed;
     notifyListeners();
   }
 
