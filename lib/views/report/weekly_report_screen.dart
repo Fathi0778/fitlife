@@ -43,10 +43,7 @@ class WeeklyReportScreen extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             if (report == null && viewModel.isLoading)
-              const Padding(
-                padding: EdgeInsets.only(top: 48),
-                child: Center(child: CircularProgressIndicator()),
-              )
+              _LoadingState(isSlow: viewModel.isSlow)
             else if (report == null && viewModel.errorMessage != null)
               _ErrorState(
                 message: viewModel.errorMessage!,
@@ -118,6 +115,42 @@ class _WeekSelector extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _LoadingState extends StatelessWidget {
+  const _LoadingState({required this.isSlow});
+
+  final bool isSlow;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 48),
+      child: Column(
+        children: [
+          const CircularProgressIndicator(),
+          if (isSlow) ...[
+            const SizedBox(height: 20),
+            Text(
+              'Waking up the server…',
+              style: theme.textTheme.titleSmall
+                  ?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'The server sleeps when it is not in use. The first report '
+              'can take up to a minute.',
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
