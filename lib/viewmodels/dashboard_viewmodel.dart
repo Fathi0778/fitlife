@@ -160,27 +160,6 @@ class DashboardViewModel extends ChangeNotifier {
     return (value / target).clamp(0.0, 1.0).toDouble();
   }
 
-  // ---------- Simple insight (replaced by the full engine in Phase 15) ----------
-
-  String get insight {
-    if (!hasAnyDataToday) {
-      return 'No health records yet today. Start by adding some water or '
-          'your daily activity.';
-    }
-    if (goalsCompleted == totalGoals) {
-      return 'You have completed all your selected goals today. Great work!';
-    }
-    if (hasWater && waterProgress < 0.5) {
-      return 'Your recorded water intake is below half of your daily target.';
-    }
-    if (hasSleep && sleepProgress < 1) {
-      return 'Your recorded sleep is below your selected target.';
-    }
-    if (stepsProgress >= 1) return 'You have reached your daily step goal.';
-    return 'You have completed $goalsCompleted of $totalGoals goals so far '
-        'today. Keep going!';
-  }
-
   // ---------- Recent records ----------
 
   List<HealthRecordSummary> get recentRecords {
